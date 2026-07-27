@@ -427,6 +427,89 @@
             transform: translateY(-2px);
             box-shadow: 0 6px 20px rgba(236, 64, 122, 0.5);
         }
+        .wechat-card {
+            margin-top: 35px;
+            padding: 28px;
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%);
+            border-radius: 20px;
+            border: 1px solid #f8bbd9;
+        }
+        .wechat-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #8e24aa;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .wechat-content {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            justify-content: center;
+        }
+        .wechat-qr {
+            flex-shrink: 0;
+        }
+        .qr-placeholder {
+            width: 140px;
+            height: 140px;
+            background: white;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #e1bee7;
+            box-shadow: 0 4px 15px rgba(142, 36, 170, 0.1);
+        }
+        .qr-icon {
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+        .qr-text {
+            font-size: 12px;
+            color: #999;
+        }
+        .wechat-info {
+            text-align: left;
+        }
+        .wechat-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 6px;
+        }
+        .wechat-desc {
+            font-size: 14px;
+            color: #8e24aa;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        .wechat-tips {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 15px;
+        }
+        .wechat-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .contact-item {
+            font-size: 14px;
+            color: #555;
+            padding: 8px 12px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #f0f0f0;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .contact-item::before {
+            content: '📧';
+            font-size: 14px;
+        }
         @media (max-width: 600px) {
             body { padding: 15px 10px; }
             .header { padding: 30px 20px; }
@@ -805,6 +888,27 @@
                         <span class="level-range">36分以上</span>
                         <span class="level-label">重度失衡</span>
                         <span class="level-desc">气血亏虚明显，多系统受影响，需重点养护</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="wechat-card">
+                <div class="wechat-title">💬 联系我</div>
+                <div class="wechat-content">
+                    <div class="wechat-qr">
+                        <div class="qr-placeholder">
+                            <span class="qr-icon">📱</span>
+                            <span class="qr-text">微信二维码</span>
+                        </div>
+                    </div>
+                    <div class="wechat-info">
+                        <div class="wechat-name">私密逆龄说</div>
+                        <div class="wechat-desc">专注女性根源健康与养护</div>
+                        <div class="wechat-tips">长按识别二维码，一对一咨询</div>
+                        <div class="wechat-contact">
+                            <span class="contact-item">微信号：siminiling</span>
+                            <span class="contact-item">公众号：私密逆龄说</span>
+                        </div>
                     </div>
                 </div>
             </div>
