@@ -254,6 +254,54 @@
             margin-bottom: 16px;
             padding-left: 36px;
         }
+        .score-levels {
+            margin-top: 30px;
+            padding: 25px;
+            background: #fafafa;
+            border-radius: 16px;
+            text-align: left;
+        }
+        .level-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #8e24aa;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .level-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            background: white;
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+        .level-item:last-child {
+            margin-bottom: 0;
+        }
+        .level-item.active {
+            border-color: #ec407a;
+            background: #fdf2f8;
+            transform: translateX(5px);
+        }
+        .level-dot {
+            font-size: 20px;
+            margin-right: 12px;
+        }
+        .level-range {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+            min-width: 80px;
+        }
+        .level-label {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
         @media (max-width: 600px) {
             body { padding: 15px 10px; }
             .header { padding: 30px 20px; }
@@ -559,16 +607,16 @@
                 <div class="category">D. 核心诉求</div>
                 
                 <div class="question">
-                    <div class="question-text"><span class="question-number">24</span>如果只能解决一个问题，你最想改善什么？</div>
+                    <div class="question-text"><span class="question-number">24</span>你最想改善哪些问题？（可多选，分值累加，最高3分）</div>
                     <ul class="options">
-                        <li class="option"><label><input type="radio" name="q24" value="紧致度" required>紧致度</label></li>
-                        <li class="option"><label><input type="radio" name="q24" value="干涩" required>干涩 / 同房不适</label></li>
-                        <li class="option"><label><input type="radio" name="q24" value="漏尿" required>漏尿 / 盆底问题</label></li>
-                        <li class="option"><label><input type="radio" name="q24" value="月经" required>月经问题</label></li>
-                        <li class="option"><label><input type="radio" name="q24" value="炎症" required>反复发作的炎症</label></li>
-                        <li class="option"><label><input type="radio" name="q24" value="气血" required>气血和精力</label></li>
-                        <li class="option"><label><input type="radio" name="q24" value="关系" required>亲密关系</label></li>
-                        <li class="option"><label><input type="radio" name="q24" value="抗衰" required>整体状态 / 抗衰</label></li>
+                        <li class="option"><label><input type="checkbox" name="q24" value="1">紧致度<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="checkbox" name="q24" value="1">干涩 / 同房不适<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="checkbox" name="q24" value="1">漏尿 / 盆底问题<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="checkbox" name="q24" value="1">月经问题<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="checkbox" name="q24" value="1">反复发作的炎症<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="checkbox" name="q24" value="1">气血和精力<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="checkbox" name="q24" value="1">亲密关系<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="checkbox" name="q24" value="1">整体状态 / 抗衰<span class="score">1分</span></label></li>
                     </ul>
                     <div class="text-area" style="margin-top: 12px; padding-left: 36px;">
                         <textarea name="q24_other" placeholder="其他："></textarea>
@@ -588,6 +636,15 @@
             <div class="result-range" id="resultRange"></div>
             <div class="result-desc" id="resultDesc"></div>
             <div class="result-action" id="resultAction"></div>
+            
+            <div class="score-levels" id="scoreLevels">
+                <div class="level-title">各档分数参考</div>
+                <div class="level-item good"><span class="level-dot">🟢</span><span class="level-range">0-10分</span><span class="level-label">良好</span></div>
+                <div class="level-item mild"><span class="level-dot">🟡</span><span class="level-range">11-22分</span><span class="level-label">轻度失衡</span></div>
+                <div class="level-item moderate"><span class="level-dot">🟠</span><span class="level-range">23-35分</span><span class="level-label">中度失衡</span></div>
+                <div class="level-item severe"><span class="level-dot">🔴</span><span class="level-range">36分以上</span><span class="level-label">重度失衡</span></div>
+            </div>
+            
             <button class="restart-btn" onclick="location.reload()">重新测试</button>
         </div>
     </div>
@@ -622,13 +679,11 @@
             e.preventDefault();
             let score = 0;
             for (let i = 4; i <= 24; i++) {
-                if (i === 6) {
-                    const checks = document.querySelectorAll('input[name="q6"]:checked');
-                    let q6Score = 0;
-                    checks.forEach(c => { q6Score += parseInt(c.value); });
-                    score += Math.min(q6Score, 3);
-                } else if (i === 24) {
-                    continue;
+                if (i === 6 || i === 24) {
+                    const checks = document.querySelectorAll(`input[name="q${i}"]:checked`);
+                    let qScore = 0;
+                    checks.forEach(c => { qScore += parseInt(c.value); });
+                    score += Math.min(qScore, 3);
                 } else {
                     const val = document.querySelector(`input[name="q${i}"]:checked`)?.value;
                     if (val) score += parseInt(val);
@@ -646,8 +701,11 @@
             const range = document.getElementById('resultRange');
             const desc = document.getElementById('resultDesc');
             const action = document.getElementById('resultAction');
+            const levels = document.querySelectorAll('.level-item');
             
             scoreEl.textContent = score;
+            
+            levels.forEach(level => level.classList.remove('active'));
             
             if (score <= 10) {
                 icon.textContent = '🟢';
@@ -655,24 +713,28 @@
                 range.textContent = '得分范围：0-10分';
                 desc.textContent = '你的气血状态挺好的，身体的根基是稳的。继续保持良好的生活习惯，对自己好一点，状态会一直在线。';
                 action.textContent = '平时可以关注我的公众号「私密逆龄说」，分享很多女性养护的小方法💛';
+                levels[0].classList.add('active');
             } else if (score <= 22) {
                 icon.textContent = '🟡';
                 title.textContent = '轻度失衡 — 身体在提醒你';
                 range.textContent = '得分范围：11-22分';
                 desc.textContent = '你的身体已经有一些小信号了，可能偶尔觉得累、气色不太好、月经不太规律。不严重，但值得开始重视了。';
                 action.textContent = '可以从调整作息和饮食开始。如果想更系统地了解一下自己的状态，也可以来找我聊聊💛';
+                levels[1].classList.add('active');
             } else if (score <= 35) {
                 icon.textContent = '🟠';
                 title.textContent = '中度失衡 — 需要开始养护了';
                 range.textContent = '得分范围：23-35分';
                 desc.textContent = '你的身体已经积累了不少疲劳。月经、睡眠、情绪、精力……可能好几方面都在提醒你：该好好养养了。';
                 action.textContent = '这个阶段，光靠自己调可能有点慢。如果你愿意，可以来找我，我帮你看看从哪儿入手最合适💛';
+                levels[2].classList.add('active');
             } else {
                 icon.textContent = '🔴';
                 title.textContent = '重度失衡 — 别再扛了';
                 range.textContent = '得分范围：36分以上';
                 desc.textContent = '你的身体已经发出比较明显的信号了。不要等，越早开始养护，恢复得越快。';
                 action.textContent = '我们一起根据自己身体的情况来制定专属养护方案。💛';
+                levels[3].classList.add('active');
             }
         }
     </script>
