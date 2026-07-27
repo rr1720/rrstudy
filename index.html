@@ -482,11 +482,13 @@
         }
         .qr-image {
             width: 150px;
-            height: 150px;
+            height: auto;
+            max-height: 180px;
             border-radius: 16px;
             border: 3px solid white;
             box-shadow: 0 4px 15px rgba(142, 36, 170, 0.15);
             transition: all 0.3s ease;
+            object-fit: contain;
         }
         .qr-image:hover {
             transform: scale(1.05);
@@ -982,8 +984,9 @@
             let unfilledCount = 0;
             
             for (let i = 1; i <= 24; i++) {
-                const checked = document.querySelector(`input[name="q${i}"]:checked`);
-                if (!checked) {
+                const inputs = document.querySelectorAll(`input[name="q${i}"]`);
+                const hasChecked = Array.from(inputs).some(input => input.checked);
+                if (!hasChecked) {
                     unfilledCount++;
                     if (!firstUnfilled) firstUnfilled = i;
                 }
@@ -994,7 +997,7 @@
                 const modalMessage = document.getElementById('modalMessage');
                 const modalBtn = document.getElementById('modalBtn');
                 
-                modalMessage.textContent = `还有 ${unfilledCount} 道题未填写，第 ${firstUnfilled} 题还没选哦~`;
+                modalMessage.textContent = `还有 ${unfilledCount} 道题未填写，请先完成第 ${firstUnfilled} 题~`;
                 modalOverlay.classList.add('show');
                 
                 modalBtn.onclick = () => {
@@ -1002,7 +1005,7 @@
                     const qElement = document.querySelector(`input[name="q${firstUnfilled}"]`);
                     if (qElement) {
                         qElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        qElement.focus();
+                        setTimeout(() => qElement.focus(), 300);
                     }
                 };
                 return;
