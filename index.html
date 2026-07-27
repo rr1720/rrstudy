@@ -358,11 +358,74 @@
         .other-text {
             font-size: 14px;
             color: #555;
-            line-height: 1.6;
+            line-height: 1.8;
             background: white;
-            padding: 12px;
-            border-radius: 8px;
+            padding: 16px;
+            border-radius: 12px;
             border: 1px solid #ffe0b2;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        .modal-overlay.show {
+            display: flex;
+        }
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 35px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            animation: modalFadeIn 0.3s ease;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-icon {
+            font-size: 50px;
+            margin-bottom: 18px;
+        }
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+        }
+        .modal-message {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        .modal-btn {
+            background: linear-gradient(135deg, #ec407a 0%, #8e24aa 100%);
+            color: white;
+            border: none;
+            padding: 13px 45px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(236, 64, 122, 0.4);
+        }
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(236, 64, 122, 0.5);
         }
         @media (max-width: 600px) {
             body { padding: 15px 10px; }
@@ -691,6 +754,15 @@
             </div>
         </form>
 
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="modal">
+                <div class="modal-icon">⚠️</div>
+                <div class="modal-title">请完整填写问卷</div>
+                <div class="modal-message" id="modalMessage"></div>
+                <button class="modal-btn" id="modalBtn">点击跳转</button>
+            </div>
+        </div>
+        
         <div class="result-page" id="resultPage">
             <div class="result-icon" id="resultIcon">💛</div>
             <div class="result-title" id="resultTitle"></div>
@@ -769,6 +841,37 @@
 
         surveyForm.addEventListener('submit', (e) => {
             e.preventDefault();
+            
+            let firstUnfilled = null;
+            let unfilledCount = 0;
+            
+            for (let i = 1; i <= 24; i++) {
+                const checked = document.querySelector(`input[name="q${i}"]:checked`);
+                if (!checked) {
+                    unfilledCount++;
+                    if (!firstUnfilled) firstUnfilled = i;
+                }
+            }
+            
+            if (unfilledCount > 0) {
+                const modalOverlay = document.getElementById('modalOverlay');
+                const modalMessage = document.getElementById('modalMessage');
+                const modalBtn = document.getElementById('modalBtn');
+                
+                modalMessage.textContent = `还有 ${unfilledCount} 道题未填写，第 ${firstUnfilled} 题还没选哦~`;
+                modalOverlay.classList.add('show');
+                
+                modalBtn.onclick = () => {
+                    modalOverlay.classList.remove('show');
+                    const qElement = document.querySelector(`input[name="q${firstUnfilled}"]`);
+                    if (qElement) {
+                        qElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        qElement.focus();
+                    }
+                };
+                return;
+            }
+            
             let score = 0;
             for (let i = 4; i <= 24; i++) {
                 if (i === 6 || i === 24) {
@@ -785,6 +888,8 @@
         });
 
         function showResult(score) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
             surveyForm.style.display = 'none';
             resultPage.style.display = 'block';
             const icon = document.getElementById('resultIcon');
