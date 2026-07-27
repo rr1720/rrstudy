@@ -316,6 +316,54 @@
             color: #666;
             line-height: 1.5;
         }
+        .other-content {
+            margin-top: 25px;
+            padding: 22px;
+            background: #fff8e1;
+            border-radius: 16px;
+            border-left: 4px solid #ff9800;
+            display: none;
+        }
+        .other-content.show {
+            display: block;
+        }
+        .other-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #e65100;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .other-title::before {
+            content: '📝';
+        }
+        .other-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #ffe0b2;
+        }
+        .other-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .other-label {
+            font-size: 13px;
+            color: #9e9e9e;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .other-text {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ffe0b2;
+        }
         @media (max-width: 600px) {
             body { padding: 15px 10px; }
             .header { padding: 30px 20px; }
@@ -651,6 +699,8 @@
             <div class="result-desc" id="resultDesc"></div>
             <div class="result-action" id="resultAction"></div>
             
+            <div class="other-content" id="otherContent"></div>
+            
             <div class="score-levels" id="scoreLevels">
                 <div class="level-title">各档分数参考</div>
                 <div class="level-item good">
@@ -743,11 +793,34 @@
             const range = document.getElementById('resultRange');
             const desc = document.getElementById('resultDesc');
             const action = document.getElementById('resultAction');
+            const otherContent = document.getElementById('otherContent');
             const levels = document.querySelectorAll('.level-item');
             
             scoreEl.textContent = score;
             
             levels.forEach(level => level.classList.remove('active'));
+            
+            const q3Other = document.querySelector('textarea[name="q3_other"]')?.value.trim();
+            const q6Other = document.querySelector('textarea[name="q6_other"]')?.value.trim();
+            const q24Other = document.querySelector('textarea[name="q24_other"]')?.value.trim();
+            
+            let otherHtml = '';
+            if (q3Other) {
+                otherHtml += '<div class="other-item"><span class="other-label">Q3 其他需求</span><span class="other-text">' + q3Other.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</span></div>';
+            }
+            if (q6Other) {
+                otherHtml += '<div class="other-item"><span class="other-label">Q6 其他健康情况</span><span class="other-text">' + q6Other.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</span></div>';
+            }
+            if (q24Other) {
+                otherHtml += '<div class="other-item"><span class="other-label">Q24 其他改善需求</span><span class="other-text">' + q24Other.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</span></div>';
+            }
+            
+            if (otherHtml) {
+                otherContent.innerHTML = '<div class="other-title">用户补充信息</div>' + otherHtml;
+                otherContent.classList.add('show');
+            } else {
+                otherContent.classList.remove('show');
+            }
             
             if (score <= 10) {
                 icon.textContent = '🟢';
