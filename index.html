@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>女性根源气血状态·自测表</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 50%, #e1bee7 100%);
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 24px;
+            box-shadow: 0 25px 80px rgba(216, 27, 96, 0.15);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #ec407a 0%, #8e24aa 100%);
+            color: white;
+            padding: 45px 35px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 26px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .header p {
+            font-size: 15px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        .header .hint {
+            margin-top: 12px;
+            font-size: 13px;
+            opacity: 0.85;
+        }
+        .progress-bar {
+            height: 6px;
+            background: #f0f0f0;
+        }
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #ec407a, #8e24aa);
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 0 3px 3px 0;
+        }
+        .section {
+            padding: 35px;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #8e24aa;
+            margin-bottom: 22px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #fce4ec;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 18px;
+            background: linear-gradient(180deg, #ec407a, #8e24aa);
+            border-radius: 2px;
+        }
+        .question {
+            margin-bottom: 28px;
+        }
+        .question:last-child {
+            margin-bottom: 0;
+        }
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #ec407a, #8e24aa);
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 26px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+        .question-text {
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+        }
+        .options {
+            list-style: none;
+            padding-left: 36px;
+        }
+        .option {
+            margin-bottom: 10px;
+        }
+        .option label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 13px 18px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            color: #555;
+            font-size: 14.5px;
+        }
+        .option label:hover {
+            border-color: #ec407a;
+            background: #fdf2f8;
+        }
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 12px;
+            accent-color: #ec407a;
+        }
+        .option .score {
+            margin-left: auto;
+            font-size: 12px;
+            color: #999;
+            background: #f5f5f5;
+            padding: 3px 10px;
+            border-radius: 10px;
+        }
+        .text-area textarea {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            font-size: 14.5px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+            transition: all 0.3s ease;
+            color: #333;
+        }
+        .text-area textarea:focus {
+            outline: none;
+            border-color: #ec407a;
+            box-shadow: 0 0 0 3px rgba(236, 64, 122, 0.1);
+        }
+        .text-area textarea::placeholder {
+            color: #ccc;
+        }
+        .submit-section {
+            text-align: center;
+            padding: 35px;
+        }
+        .submit-btn {
+            background: linear-gradient(135deg, #ec407a 0%, #8e24aa 100%);
+            color: white;
+            border: none;
+            padding: 16px 70px;
+            font-size: 17px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 18px rgba(236, 64, 122, 0.4);
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(236, 64, 122, 0.5);
+        }
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        .result-page {
+            display: none;
+            padding: 45px 35px;
+            text-align: center;
+        }
+        .result-icon {
+            font-size: 70px;
+            margin-bottom: 20px;
+        }
+        .result-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .result-score {
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ec407a, #8e24aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 25px 0 15px;
+        }
+        .result-range {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 28px;
+        }
+        .result-desc {
+            text-align: left;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #555;
+            background: #fdf2f8;
+            padding: 22px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+        .result-action {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 18px;
+        }
+        .restart-btn {
+            background: white;
+            color: #ec407a;
+            border: 2px solid #ec407a;
+            padding: 12px 45px;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .restart-btn:hover {
+            background: #ec407a;
+            color: white;
+        }
+        .required {
+            color: #ec407a;
+            margin-left: 3px;
+        }
+        .category {
+            font-size: 13px;
+            color: #8e24aa;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-left: 36px;
+        }
+        @media (max-width: 600px) {
+            body { padding: 15px 10px; }
+            .header { padding: 30px 20px; }
+            .header h1 { font-size: 22px; }
+            .section { padding: 25px 20px; }
+            .question-text { font-size: 15px; }
+            .option label { font-size: 14px; padding: 11px 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>女性根源气血状态·自测表</h1>
+            <p>这份小问卷，不是体检，是帮你听听身体在说什么。</p>
+            <p class="hint">25道题，大概3-5分钟。慢慢填，每一题都是在跟自己对话。<br>填完之后，你会更清楚自己的身体现在在什么状态💛</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <form id="surveyForm">
+            <div class="section">
+                <div class="section-title">基础信息</div>
+                
+                <div class="question">
+                    <div class="question-text"><span class="question-number">1</span>你的年龄？<span class="required">*</span></div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q1" value="25以下" required>25岁以下</label></li>
+                        <li class="option"><label><input type="radio" name="q1" value="25-30" required>25-30岁</label></li>
+                        <li class="option"><label><input type="radio" name="q1" value="30-35" required>30-35岁</label></li>
+                        <li class="option"><label><input type="radio" name="q1" value="35-40" required>35-40岁</label></li>
+                        <li class="option"><label><input type="radio" name="q1" value="40-45" required>40-45岁</label></li>
+                        <li class="option"><label><input type="radio" name="q1" value="45-50" required>45-50岁</label></li>
+                        <li class="option"><label><input type="radio" name="q1" value="50以上" required>50岁以上</label></li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <div class="question-text"><span class="question-number">2</span>你目前的阶段？<span class="required">*</span></div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q2" value="未婚未育" required>未婚未育</label></li>
+                        <li class="option"><label><input type="radio" name="q2" value="已婚未育" required>已婚未育</label></li>
+                        <li class="option"><label><input type="radio" name="q2" value="备孕中" required>备孕中</label></li>
+                        <li class="option"><label><input type="radio" name="q2" value="已生育顺产" required>已生育（顺产）</label></li>
+                        <li class="option"><label><input type="radio" name="q2" value="已生育剖腹产" required>已生育（剖腹产）</label></li>
+                        <li class="option"><label><input type="radio" name="q2" value="围绝经期" required>围绝经期 / 更年期</label></li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <div class="question-text"><span class="question-number">3</span>你想通过这份自测了解什么？（可多选）</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="checkbox" name="q3" value="月经">月经不太规律，想调一调</label></li>
+                        <li class="option"><label><input type="checkbox" name="q3" value="私密">感觉下面不如以前了，想了解</label></li>
+                        <li class="option"><label><input type="checkbox" name="q3" value="气色">气色差、老得快，想从根上养</label></li>
+                        <li class="option"><label><input type="checkbox" name="q3" value="关系">夫妻关系想改善</label></li>
+                        <li class="option"><label><input type="checkbox" name="q3" value="备孕">备孕 / 产后想调理</label></li>
+                        <li class="option"><label><input type="checkbox" name="q3" value="保养">没什么大问题，就想保养一下</label></li>
+                    </ul>
+                    <div class="text-area" style="margin-top: 12px; padding-left: 36px;">
+                        <textarea name="q3_other" placeholder="其他："></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">生活习惯</div>
+                
+                <div class="question">
+                    <div class="question-text"><span class="question-number">4</span>你的睡眠情况？</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q4" value="0" required>睡得挺好，一觉到天亮<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q4" value="1" required>偶尔失眠，不太影响<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q4" value="2" required>经常入睡困难或半夜醒<span class="score">2分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q4" value="3" required>长期睡不好，靠助眠<span class="score">3分</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <div class="question-text"><span class="question-number">5</span>你的日常状态？</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q5" value="0" required>精力不错，能应付日常<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q5" value="1" required>偶尔觉得累，休息就好<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q5" value="2" required>经常疲劳，提不起劲<span class="score">2分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q5" value="3" required>每天都累，干什么都没精神<span class="score">3分</span></label></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">既往健康</div>
+                
+                <div class="question">
+                    <div class="question-text"><span class="question-number">6</span>你有没有以下情况？（可多选，分值累加，最高3分）</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="checkbox" name="q6" value="0">没有明显问题<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="checkbox" name="q6" value="1">容易腰酸、腰疼<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="checkbox" name="q6" value="1">手脚冰凉，怕冷<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="checkbox" name="q6" value="1">容易头晕、心悸<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="checkbox" name="q6" value="2">子宫肌瘤 / 囊肿 / 内膜异位<span class="score">2分</span></label></li>
+                        <li class="option"><label><input type="checkbox" name="q6" value="1">甲状腺问题<span class="score">1分</span></label></li>
+                    </ul>
+                    <div class="text-area" style="margin-top: 12px; padding-left: 36px;">
+                        <textarea name="q6_other" placeholder="其他："></textarea>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-text"><span class="question-number">7</span>你之前做过妇科相关检查或手术吗？</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q7" value="0" required>没有<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q7" value="0" required>做过常规检查，没什么问题<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q7" value="2" required>做过妇科小手术（如息肉、宫颈等）<span class="score">2分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q7" value="2" required>有慢性妇科炎症<span class="score">2分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q7" value="2" required>做过盆底 / 私密相关治疗<span class="score">2分</span></label></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">气血外在表现</div>
+                
+                <div class="question">
+                    <div class="question-text"><span class="question-number">8</span>照镜子看你的气色，最接近哪个？</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q8" value="0" required>脸色红润，有光泽<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q8" value="1" required>偶尔暗沉，整体还行<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q8" value="2" required>脸色偏黄 / 偏暗，没精气神<span class="score">2分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q8" value="3" required>气色很差，朋友都说我老了<span class="score">3分</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <div class="question-text"><span class="question-number">9</span>你的皮肤和头发？</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q9" value="0" required>皮肤有弹性，头发浓密<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q9" value="1" required>皮肤偶尔干燥，头发正常<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q9" value="2" required>皮肤明显变差，头发掉得多 / 变稀<span class="score">2分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q9" value="3" required>皱纹加深很快，头发稀疏<span class="score">3分</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <div class="question-text"><span class="question-number">10</span>你的眼睛和嘴唇？</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q10" value="0" required>眼睛有神，嘴唇红润<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q10" value="1" required>偶尔黑眼圈重，嘴唇偏淡<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q10" value="2" required>眼周暗沉明显，嘴唇发紫 / 发白<span class="score">2分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q10" value="3" required>眼袋深、眼周松弛，嘴唇没血色<span class="score">3分</span></label></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">全身气血状况</div>
+                
+                <div class="question">
+                    <div class="question-text"><span class="question-number">11</span>你平时怕冷还是怕热？</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q11" value="0" required>不怕冷也不怕热<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q11" value="1" required>手脚偶尔凉<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q11" value="2" required>手脚经常冰凉，夏天也暖不过来<span class="score">2分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q11" value="3" required>全身怕冷，腰腹尤其凉<span class="score">3分</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <div class="question-text"><span class="question-number">12</span>你的情绪状态？</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q12" value="0" required>情绪稳定，心态平和<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q12" value="1" required>偶尔焦虑或烦躁<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q12" value="2" required>经常情绪低落或急躁<span class="score">2分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q12" value="3" required>长期压抑、易怒、控制不住<span class="score">3分</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <div class="question-text"><span class="question-number">13</span>你的消化和食欲？</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q13" value="0" required>胃口好，消化正常<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q13" value="1" required>偶尔胃胀、食欲一般<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q13" value="2" required>经常腹胀、便秘或便溏<span class="score">2分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q13" value="3" required>长期消化不良，吃什么都不舒服<span class="score">3分</span></label></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">月经情况</div>
+                
+                <div class="question">
+                    <div class="question-text"><span class="question-number">14</span>你的月经周期规律吗？</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q14" value="0" required>很规律，28-30天一次<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q14" value="1" required>偶尔提前或推后几天<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q14" value="2" required>经常不规律，忽前忽后<span class="score">2分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q14" value="3" required>已经紊乱或很久没来<span class="score">3分</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <div class="question-text"><span class="question-number">15</span>你的月经量怎么样？</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q15" value="0" required>正常，不多不少<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q15" value="1" required>比以前少了，但还行<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q15" value="2" required>明显变少，一两天就没了<span class="score">2分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q15" value="3" required>几乎没有，或淋漓不尽<span class="score">3分</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <div class="question-text"><span class="question-number">16</span>你来月经时有什么感觉？</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q16" value="0" required>没什么特别不舒服<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q16" value="1" required>偶尔轻微腹痛，能忍<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q16" value="2" required>经常痛经，需要吃止疼药<span class="score">2分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q16" value="3" required>每次都痛得不不行，影响生活<span class="score">3分</span></label></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">女性根源私密专项评估</div>
+                
+                <div class="category">A. 日常感受</div>
+                
+                <div class="question">
+                    <div class="question-text"><span class="question-number">17</span>你觉得下面（私密处）的紧致度怎么样？</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q17" value="0" required>挺好的，跟以前一样<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q17" value="1" required>感觉没以前紧了，但还能接受<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q17" value="2" required>明显松了，自己能感觉到<span class="score">2分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q17" value="3" required>非常松，已经影响生活了<span class="score">3分</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <div class="question-text"><span class="question-number">18</span>下面干不干？</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q18" value="0" required>正常，不干<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q18" value="1" required>偶尔觉得干，不太影响<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q18" value="2" required>经常干，不太舒服<span class="score">2分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q18" value="3" required>很干，同房疼<span class="score">3分</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <div class="question-text"><span class="question-number">19</span>你有没有漏尿的情况？</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q19" value="0" required>没有<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q19" value="1" required>打喷嚏、大笑时偶尔漏一点<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q19" value="2" required>跳绳、跑步时会漏<span class="score">2分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q19" value="3" required>经常漏，需要用护垫<span class="score">3分</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="category">B. 亲密关系感受</div>
+                
+                <div class="question">
+                    <div class="question-text"><span class="question-number">20</span>同房时的感受跟以前比？</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q20" value="0" required>没什么变化<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q20" value="1" required>感觉没那么好了，但还行<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q20" value="2" required>明显没感觉了，在配合<span class="score">2分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q20" value="3" required>完全不想，甚至排斥<span class="score">3分</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <div class="question-text"><span class="question-number">21</span>因为私密方面的问题，你和另一半的关系？</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q21" value="0" required>没有影响，挺好的<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q21" value="1" required>偶尔有些不愉快<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q21" value="2" required>经常因为这方面闹矛盾<span class="score">2分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q21" value="3" required>已经严重影响关系了<span class="score">3分</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="category">C. 盆底与产后</div>
+                
+                <div class="question">
+                    <div class="question-text"><span class="question-number">22</span>你有没有反复出现的私密困扰？</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q22" value="0" required>没有<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q22" value="1" required>偶尔有炎症，治治就好<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q22" value="2" required>反复发作，好一阵又犯<span class="score">2分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q22" value="3" required>长期困扰，反反复复治不好<span class="score">3分</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <div class="question-text"><span class="question-number">23</span>你做过盆底康复或私密相关养护吗？</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q23" value="0" required>没做过<span class="score">0分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q23" value="1" required>做过一两次，没坚持<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q23" value="1" required>做过一个疗程，有点效果<span class="score">1分</span></label></li>
+                        <li class="option"><label><input type="radio" name="q23" value="2" required>做过但效果不好 / 不持久<span class="score">2分</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="category">D. 核心诉求</div>
+                
+                <div class="question">
+                    <div class="question-text"><span class="question-number">24</span>如果只能解决一个问题，你最想改善什么？</div>
+                    <ul class="options">
+                        <li class="option"><label><input type="radio" name="q24" value="紧致度" required>紧致度</label></li>
+                        <li class="option"><label><input type="radio" name="q24" value="干涩" required>干涩 / 同房不适</label></li>
+                        <li class="option"><label><input type="radio" name="q24" value="漏尿" required>漏尿 / 盆底问题</label></li>
+                        <li class="option"><label><input type="radio" name="q24" value="月经" required>月经问题</label></li>
+                        <li class="option"><label><input type="radio" name="q24" value="炎症" required>反复发作的炎症</label></li>
+                        <li class="option"><label><input type="radio" name="q24" value="气血" required>气血和精力</label></li>
+                        <li class="option"><label><input type="radio" name="q24" value="关系" required>亲密关系</label></li>
+                        <li class="option"><label><input type="radio" name="q24" value="抗衰" required>整体状态 / 抗衰</label></li>
+                    </ul>
+                    <div class="text-area" style="margin-top: 12px; padding-left: 36px;">
+                        <textarea name="q24_other" placeholder="其他："></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="submit-section">
+                <button type="submit" class="submit-btn">提交自测</button>
+            </div>
+        </form>
+
+        <div class="result-page" id="resultPage">
+            <div class="result-icon" id="resultIcon">💛</div>
+            <div class="result-title" id="resultTitle"></div>
+            <div class="result-score" id="resultScore"></div>
+            <div class="result-range" id="resultRange"></div>
+            <div class="result-desc" id="resultDesc"></div>
+            <div class="result-action" id="resultAction"></div>
+            <button class="restart-btn" onclick="location.reload()">重新测试</button>
+        </div>
+    </div>
+
+    <script>
+        const surveyForm = document.getElementById('surveyForm');
+        const resultPage = document.getElementById('resultPage');
+        const progressBar = document.getElementById('progress');
+        const totalQuestions = 24;
+
+        const inputs = surveyForm.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('change', updateProgress);
+            input.addEventListener('input', updateProgress);
+        });
+
+        function updateProgress() {
+            let filled = 0;
+            for (let i = 1; i <= 3; i++) {
+                const q = document.querySelector(`input[name="q${i}"]:checked`);
+                if (q) filled++;
+            }
+            for (let i = 4; i <= 24; i++) {
+                const q = document.querySelector(`input[name="q${i}"]:checked`);
+                if (q) filled++;
+            }
+            const percentage = Math.round((filled / totalQuestions) * 100);
+            progressBar.style.width = percentage + '%';
+        }
+
+        surveyForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let score = 0;
+            for (let i = 4; i <= 24; i++) {
+                if (i === 6) {
+                    const checks = document.querySelectorAll('input[name="q6"]:checked');
+                    let q6Score = 0;
+                    checks.forEach(c => { q6Score += parseInt(c.value); });
+                    score += Math.min(q6Score, 3);
+                } else if (i === 24) {
+                    continue;
+                } else {
+                    const val = document.querySelector(`input[name="q${i}"]:checked`)?.value;
+                    if (val) score += parseInt(val);
+                }
+            }
+            showResult(score);
+        });
+
+        function showResult(score) {
+            surveyForm.style.display = 'none';
+            resultPage.style.display = 'block';
+            const icon = document.getElementById('resultIcon');
+            const title = document.getElementById('resultTitle');
+            const scoreEl = document.getElementById('resultScore');
+            const range = document.getElementById('resultRange');
+            const desc = document.getElementById('resultDesc');
+            const action = document.getElementById('resultAction');
+            
+            scoreEl.textContent = score;
+            
+            if (score <= 10) {
+                icon.textContent = '🟢';
+                title.textContent = '良好 — 你的底子不错';
+                range.textContent = '得分范围：0-10分';
+                desc.textContent = '你的气血状态挺好的，身体的根基是稳的。继续保持良好的生活习惯，对自己好一点，状态会一直在线。';
+                action.textContent = '平时可以关注我的公众号「私密逆龄说」，分享很多女性养护的小方法💛';
+            } else if (score <= 22) {
+                icon.textContent = '🟡';
+                title.textContent = '轻度失衡 — 身体在提醒你';
+                range.textContent = '得分范围：11-22分';
+                desc.textContent = '你的身体已经有一些小信号了，可能偶尔觉得累、气色不太好、月经不太规律。不严重，但值得开始重视了。';
+                action.textContent = '可以从调整作息和饮食开始。如果想更系统地了解一下自己的状态，也可以来找我聊聊💛';
+            } else if (score <= 35) {
+                icon.textContent = '🟠';
+                title.textContent = '中度失衡 — 需要开始养护了';
+                range.textContent = '得分范围：23-35分';
+                desc.textContent = '你的身体已经积累了不少疲劳。月经、睡眠、情绪、精力……可能好几方面都在提醒你：该好好养养了。';
+                action.textContent = '这个阶段，光靠自己调可能有点慢。如果你愿意，可以来找我，我帮你看看从哪儿入手最合适💛';
+            } else {
+                icon.textContent = '🔴';
+                title.textContent = '重度失衡 — 别再扛了';
+                range.textContent = '得分范围：36分以上';
+                desc.textContent = '你的身体已经发出比较明显的信号了。不要等，越早开始养护，恢复得越快。';
+                action.textContent = '我们一起根据自己身体的情况来制定专属养护方案。💛';
+            }
+        }
+    </script>
+</body>
+</html>
